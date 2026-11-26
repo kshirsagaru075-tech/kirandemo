@@ -1,0 +1,19 @@
+<div data-sly-use.umesh="com.kirandemo.core.core.models.Umesh">
+    <p>First Name: ${umesh.firstName}</p>
+    <p>Last Name: ${umesh.lastName}</p>
+    <p>Professor: ${umesh.professor}</p>
+
+    <div data-sly-list.book="${umesh.bookDetails}">
+        <p>${book.bookname} - ${book.booksubject}</p>
+    </div>
+
+    <div data-sly-list.cat="${umesh.umeshBooks}">
+        <p>Category: ${cat.categoryname}</p>
+        <div data-sly-list.b="${cat.books}">
+            <p>${b.bookname} - ${b.booksubject}</p>
+        </div>
+    </div>
+
+    <p>OSGi Service Message: ${umesh.serviceMessage}</p>
+    <p>OSGi Service 2 Message: ${umesh.serviceMessageTwo}</p>
+</div>
