@@ -22,4 +22,22 @@ public interface Umesh {
 
     @JsonProperty(value = "service-message-two")
     String getServiceMessageTwo();
+
+    @JsonProperty(value = "service-first-name")
+    String getServiceFirstName();
+
+    @JsonProperty(value = "service-last-name")
+    String getServiceLastName();
+
+    @JsonProperty(value = "service-countries")
+    List<String> getServiceCountries();
+
+    @JsonProperty(value = "service-two-first-name")
+    String getServiceTwoFirstName();
+
+    @JsonProperty(value = "service-two-last-name")
+    String getServiceTwoLastName();
+
+    @JsonProperty(value = "service-two-countries")
+    List<String> getServiceTwoCountries();
 }

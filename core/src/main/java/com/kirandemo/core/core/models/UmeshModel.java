@@ -10,9 +10,15 @@ import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Exporter;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.injectorspecific.ChildResource;
-import org.apache.sling.models.annotations.injectorspecific.OSGiService;
+import org.apache.sling.models.annotations.injectorspecific.SlingObject;
 import org.apache.sling.models.annotations.injectorspecific.ValueMapValue;
+import org.osgi.framework.BundleContext;
+import org.osgi.framework.FrameworkUtil;
+import org.osgi.framework.InvalidSyntaxException;
+import org.osgi.framework.ServiceReference;
 
+import javax.annotation.PostConstruct;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -26,11 +32,11 @@ import java.util.List;
 @JsonRootName("umesh-exporter")
 public class UmeshModel implements Umesh {
 
-    @OSGiService(filter = "(component.name=com.kirandemo.core.core.service.UmeshServiceModel)")
     private UmeshService umeshService;
-
-    @OSGiService(filter = "(component.name=com.kirandemo.core.core.service.UmeshServiceTwoModel)")
     private UmeshService umeshServiceTwo;
+
+    @SlingObject
+    private Resource resource;
 
     @ValueMapValue
     @Default(values = "Umesh")
@@ -47,6 +53,32 @@ public class UmeshModel implements Umesh {
 
     @ChildResource(name = "umeshbooks")
     private List<UmeshBooks> umeshBooks;
+
+    @PostConstruct
+    protected void init() {
+        BundleContext bundleContext = FrameworkUtil.getBundle(UmeshModel.class) != null
+                ? FrameworkUtil.getBundle(UmeshModel.class).getBundleContext()
+                : null;
+        if (bundleContext != null) {
+            this.umeshService = getServiceByComponentName(
+                    bundleContext, "com.kirandemo.core.core.service.UmeshServiceModel");
+            this.umeshServiceTwo = getServiceByComponentName(
+                    bundleContext, "com.kirandemo.core.core.service.UmeshServiceTwoModel");
+        }
+    }
+
+    private UmeshService getServiceByComponentName(BundleContext bundleContext, String componentName) {
+        try {
+            Collection<ServiceReference<UmeshService>> refs = bundleContext.getServiceReferences(
+                    UmeshService.class, "(component.name=" + componentName + ")");
+            if (refs != null && !refs.isEmpty()) {
+                return bundleContext.getService(refs.iterator().next());
+            }
+        } catch (InvalidSyntaxException ignored) {
+            // Ignore invalid filter syntax
+        }
+        return null;
+    }
 
     @Override
     @JsonProperty(value = "first-name")
@@ -85,6 +117,46 @@ public class UmeshModel implements Umesh {
     @JsonProperty(value = "service-message-two")
     public String getServiceMessageTwo() {
         return umeshServiceTwo != null ? umeshServiceTwo.getMessage() : "Service 2 not available";
+    }
+
+    @Override
+    @JsonProperty(value = "service-first-name")
+    public String getServiceFirstName() {
+        return umeshService != null ? umeshService.getFirstName() : null;
+    }
+
+    @Override
+    @JsonProperty(value = "service-last-name")
+    public String getServiceLastName() {
+        return umeshService != null ? umeshService.getLastName() : null;
+    }
+
+    @Override
+    @JsonProperty(value = "service-countries")
+    public List<String> getServiceCountries() {
+        return umeshService != null && umeshService.getCountries() != null
+                ? Collections.unmodifiableList(umeshService.getCountries())
+                : Collections.emptyList();
+    }
+
+    @Override
+    @JsonProperty(value = "service-two-first-name")
+    public String getServiceTwoFirstName() {
+        return umeshServiceTwo != null ? umeshServiceTwo.getFirstName() : null;
+    }
+
+    @Override
+    @JsonProperty(value = "service-two-last-name")
+    public String getServiceTwoLastName() {
+        return umeshServiceTwo != null ? umeshServiceTwo.getLastName() : null;
+    }
+
+    @Override
+    @JsonProperty(value = "service-two-countries")
+    public List<String> getServiceTwoCountries() {
+        return umeshServiceTwo != null && umeshServiceTwo.getCountries() != null
+                ? Collections.unmodifiableList(umeshServiceTwo.getCountries())
+                : Collections.emptyList();
     }
 
     @Model(adaptables = Resource.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)

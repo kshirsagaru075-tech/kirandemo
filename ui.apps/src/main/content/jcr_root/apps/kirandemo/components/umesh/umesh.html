@@ -1,19 +1,42 @@
 <div data-sly-use.umesh="com.kirandemo.core.core.models.Umesh">
-    <p>First Name: ${umesh.firstName}</p>
-    <p>Last Name: ${umesh.lastName}</p>
-    <p>Professor: ${umesh.professor}</p>
+    <p>First Name: <b>${umesh.firstName}</b></p>
+    <p>Last Name: <b>${umesh.lastName}</b></p>
+    <p>Professor: <b>${umesh.professor}</b></p>
 
-    <div data-sly-list.book="${umesh.bookDetails}">
-        <p>${book.bookname} - ${book.booksubject}</p>
+    <div data-sly-test="${umesh.bookDetails}">
+        <h4>Book Details</h4>
+        <ul data-sly-list.book="${umesh.bookDetails}">
+            <li>${book.bookname} - ${book.booksubject}</li>
+        </ul>
     </div>
 
-    <div data-sly-list.cat="${umesh.umeshBooks}">
-        <p>Category: ${cat.categoryname}</p>
-        <div data-sly-list.b="${cat.books}">
-            <p>${b.bookname} - ${b.booksubject}</p>
+    <div data-sly-test="${umesh.umeshBooks}">
+        <h4>Umesh Books</h4>
+        <div data-sly-list.cat="${umesh.umeshBooks}">
+            <p>Category: <b>${cat.categoryname}</b></p>
+            <ul data-sly-list.b="${cat.books}">
+                <li>${b.bookname} - ${b.booksubject}</li>
+            </ul>
         </div>
     </div>
 
-    <p>OSGi Service Message: ${umesh.serviceMessage}</p>
-    <p>OSGi Service 2 Message: ${umesh.serviceMessageTwo}</p>
+    <hr/>
+    <h3>OSGi Config Details (Service 1)</h3>
+    <p>Message: <b>${umesh.serviceMessage}</b></p>
+    <p>First Name: <b>${umesh.serviceFirstName}</b></p>
+    <p>Last Name: <b>${umesh.serviceLastName}</b></p>
+    <p>Countries:</p>
+    <ul data-sly-list.country="${umesh.serviceCountries}">
+        <li>${country}</li>
+    </ul>
+
+    <hr/>
+    <h3>OSGi Config 2 Details (Service 2)</h3>
+    <p>Message 2: <b>${umesh.serviceMessageTwo}</b></p>
+    <p>First Name: <b>${umesh.serviceTwoFirstName}</b></p>
+    <p>Last Name: <b>${umesh.serviceTwoLastName}</b></p>
+    <p>Countries:</p>
+    <ul data-sly-list.country2="${umesh.serviceTwoCountries}">
+        <li>${country2}</li>
+    </ul>
 </div>
