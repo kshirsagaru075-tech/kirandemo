@@ -11,31 +11,28 @@ import java.util.List;
 
 @Component(
         service = UmeshService.class,
-        name = "service.com.kirandemo.core.UmeshServiceTwoModel",
         immediate = true
 )
 @Designate(ocd = UmeshOsgiConfigTwo.class)
 public class UmeshServiceTwoModel implements UmeshService {
 
-    private String firstName = "Umesh";
-    private String lastName = "Kshirsagar";
-    private List<String> countries = Collections.unmodifiableList(Arrays.asList("IN", "US"));
+    private String firstName;
+    private String lastName;
+    private List<String> countries;
 
     @Activate
     @Modified
     protected void activate(UmeshOsgiConfigTwo config) {
-        if (config != null) {
-            this.firstName = config.firstName();
-            this.lastName = config.lastName();
-            this.countries = config.countries() != null
-                    ? Collections.unmodifiableList(Arrays.asList(config.countries()))
-                    : Collections.emptyList();
-        }
+        this.firstName = config.firstName();
+        this.lastName = config.lastName();
+        this.countries = config.countries() != null
+                ? Arrays.asList(config.countries())
+                : Collections.emptyList();
     }
 
     @Override
     public String getMessage() {
-        return "Service 2: " + firstName + " " + lastName;
+        return "Service 2 active for " + firstName;
     }
 
     @Override
@@ -50,6 +47,6 @@ public class UmeshServiceTwoModel implements UmeshService {
 
     @Override
     public List<String> getCountries() {
-        return countries;
+        return countries != null ? countries : Collections.emptyList();
     }
 }
