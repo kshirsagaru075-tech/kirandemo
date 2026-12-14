@@ -1,0 +1,62 @@
+{
+  "umesh": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "kirandemo/components/umesh",
+    "fname": "UMESH",
+    "lname": "KSHIRSAGAR",
+    "firstName": "Umesh",
+    "lastName": "Kshirsagar",
+    "middleName": "Raghunath",
+    "professor": "true",
+    "bookdetailswithmap": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "jcr:primaryType": "nt:unstructured",
+        "bookname": "Book1",
+        "booksubject": "goal"
+      },
+      "item1": {
+        "jcr:primaryType": "nt:unstructured",
+        "bookname": "Book2",
+        "booksubject": "Achievement"
+      },
+      "item2": {
+        "jcr:primaryType": "nt:unstructured",
+        "bookname": "Book3",
+        "booksubject": "Wisdom"
+      }
+    },
+    "umeshbooks": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "jcr:primaryType": "nt:unstructured",
+        "categoryname": "Dharm",
+        "books": {
+          "jcr:primaryType": "nt:unstructured",
+          "item0": {
+            "jcr:primaryType": "nt:unstructured",
+            "bookname": "bhagawat geeta",
+            "booksubject": "raj"
+          },
+          "item1": {
+            "jcr:primaryType": "nt:unstructured",
+            "bookname": "geeta",
+            "booksubject": "upadesh"
+          }
+        }
+      },
+      "item1": {
+        "jcr:primaryType": "nt:unstructured",
+        "categoryname": "Itihas",
+        "books": {
+          "jcr:primaryType": "nt:unstructured",
+          "item0": {
+            "jcr:primaryType": "nt:unstructured",
+            "bookname": "bharat",
+            "booksubject": "ek khoj"
+          }
+        }
+      }
+    }
+  }
+}

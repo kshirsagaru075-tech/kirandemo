@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/kirandemo" mode="merge"/>
+    <filter root="/content/kirandemo" mode="merge"/>
+    <filter root="/content/dam/kirandemo" mode="merge">
+        <exclude pattern="/content/dam/kirandemo(/.*)?"/>
+        <include pattern="/content/dam/kirandemo/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/kirandemo/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/kirandemo" mode="merge"/>
+</workspaceFilter>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/kirandemo/clientlibs"/>
+    <filter root="/apps/kirandemo/components"/>
+    <filter root="/apps/kirandemo/i18n"/>
+    <filter root="/oak:index/diff.index"/>
+</workspaceFilter>
