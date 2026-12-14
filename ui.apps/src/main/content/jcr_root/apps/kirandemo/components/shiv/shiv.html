@@ -1,0 +1,8 @@
+<div class="cmp-shiv-factory" data-sly-use.shivModel="com.kirandemo.core.models.ShivOsgiFactoryModel">
+    <div data-sly-list.serviceItem="${shivModel.factoryServices}">
+        <h3>${serviceItem.instanceName}</h3>
+        <ul data-sly-list.url="${serviceItem.serviceUrls}">
+            <li>${url}</li>
+        </ul>
+    </div>
+</div>
