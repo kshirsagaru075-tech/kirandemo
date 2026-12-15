@@ -1,0 +1,7 @@
+{
+  "instanceName": "ShivPublishInstance",
+  "serviceUrls": [
+    "https://publish.example.com",
+    "https://cdn.example.com"
+  ]
+}
